@@ -194,11 +194,17 @@ export default function LandingPage() {
               </div>
 
               {/* CORFO Logo Block */}
-              <div className="pt-3 sm:pt-4 flex items-center">
+              <div className="pt-3 sm:pt-4 flex flex-wrap items-center gap-4 sm:gap-6">
                 <img
                   src="/logo-corfo.png"
                   alt="Proyecto apoyado por CORFO"
-                  className="h-12 sm:h-16 md:h-[72px] w-auto object-contain drop-shadow-md hover:scale-105 transition-transform origin-left"
+                  className="h-11 sm:h-14 md:h-[64px] w-auto object-contain drop-shadow-md hover:scale-105 transition-transform origin-left"
+                />
+                <div className="w-px h-9 sm:h-11 md:h-12 bg-white/15 shrink-0" />
+                <img
+                  src="/logo-corfo-los-lagos.png"
+                  alt="Comité Desarrollo Productivo Los Lagos por CORFO"
+                  className="h-10 sm:h-12 md:h-[56px] w-auto object-contain drop-shadow-[0_0_12px_rgba(255,255,255,0.12)] hover:scale-105 transition-transform origin-left"
                 />
               </div>
             </div>
