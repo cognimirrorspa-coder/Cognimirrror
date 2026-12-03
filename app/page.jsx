@@ -194,9 +194,12 @@ export default function LandingPage() {
               </div>
 
               {/* CORFO Logo Block */}
-              <div className="pt-2 sm:pt-4 flex items-center gap-2.5">
-                <span className="text-[10px] text-slate-500 font-mono tracking-wider uppercase">Con el apoyo de:</span>
-                <img src="/logo-corfo.png" alt="Apoyado por CORFO y Gobierno de Chile" className="h-7 sm:h-10 md:h-12 object-contain drop-shadow-md hover:scale-105 transition-transform origin-left" />
+              <div className="pt-3 sm:pt-4 flex items-center">
+                <img
+                  src="/logo-corfo.png"
+                  alt="Proyecto apoyado por CORFO"
+                  className="h-12 sm:h-16 md:h-[72px] w-auto object-contain drop-shadow-md hover:scale-105 transition-transform origin-left"
+                />
               </div>
             </div>
           </div>
@@ -691,18 +694,33 @@ export default function LandingPage() {
             </p>
           </div>
 
-          {/* Tarjeta Oscura Institucional con Logo Centrado */}
-          <div className="w-full bg-[#0c1424]/90 backdrop-blur-md border border-white/10 rounded-2xl p-5 md:p-8 shadow-xl flex items-center justify-center min-h-[130px] md:min-h-[160px]">
+          {/* Tarjeta Oscura Institucional con Logos Centrados */}
+          <div className="w-full bg-[#0c1424]/90 backdrop-blur-md border border-white/10 rounded-2xl p-6 md:p-8 shadow-xl flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-10 min-h-[140px] md:min-h-[170px]">
             <a
               href="https://www.corfo.cl/"
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-center w-full h-full"
+              className="group flex items-center justify-center"
             >
               <img
                 src="/logo-corfo.png"
-                alt="CORFO y Gobierno de Chile"
-                className="h-14 md:h-18 max-h-[90px] md:max-h-[120px] w-auto object-contain drop-shadow-[0_0_20px_rgba(255,255,255,0.15)] group-hover:scale-[1.03] transition-transform duration-300 mx-auto"
+                alt="Proyecto apoyado por CORFO"
+                className="h-20 md:h-24 max-h-[100px] md:max-h-[120px] w-auto object-contain drop-shadow-[0_0_20px_rgba(255,255,255,0.15)] group-hover:scale-[1.03] transition-transform duration-300"
+              />
+            </a>
+
+            <div className="w-24 h-px sm:w-px sm:h-16 bg-white/10 shrink-0" />
+
+            <a
+              href="https://www.corfo.cl/sites/cpp/los-lagos"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-center"
+            >
+              <img
+                src="/logo-corfo-los-lagos.png"
+                alt="Comité Desarrollo Productivo Los Lagos por CORFO"
+                className="h-16 md:h-20 max-h-[84px] md:max-h-[100px] w-auto object-contain drop-shadow-[0_0_20px_rgba(255,255,255,0.12)] group-hover:scale-[1.03] transition-transform duration-300"
               />
             </a>
           </div>
