@@ -855,7 +855,8 @@ export default function LandingPage() {
 
           {/* ===== BLOQUE PATROCINADORES / FINANCIAMIENTO INSTITUCIONAL (CDPR LOS LAGOS / CORFO 2024 - PROYECTO 26INI-317026) ===== */}
           <div className="mb-14 pb-12 border-b border-white/10 flex flex-col items-center text-center">
-            <div className="flex items-center justify-center p-4 sm:p-6">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-14 md:gap-16 p-4 sm:p-6">
+              {/* 1. Proyecto apoyado por CDPR Los Lagos (Versión blanca para fondo oscuro) */}
               <a
                 href="https://www.fomentoloslagos.cl/"
                 target="_blank"
@@ -866,7 +867,22 @@ export default function LandingPage() {
                 <img
                   src="/institucional/ApoyadoPor_LOSLAGOS_Blanco.png"
                   alt="Proyecto apoyado por Comité Desarrollo Productivo Los Lagos por CORFO"
-                  className="w-[210px] sm:w-[250px] md:w-[270px] h-auto object-contain"
+                  className="w-[210px] sm:w-[240px] md:w-[260px] h-auto object-contain"
+                />
+              </a>
+
+              {/* 2. Logo Institucional CORFO 2024 (Versión principal blanca para fondo oscuro) */}
+              <a
+                href="https://www.corfo.cl/"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="CORFO - Corporación de Fomento de la Producción"
+                className="flex items-center justify-center p-3"
+              >
+                <img
+                  src="/institucional/logo_corfo2024_blanco.png"
+                  alt="CORFO - Gobierno de Chile"
+                  className="w-[120px] sm:w-[135px] md:w-[145px] h-auto object-contain min-w-[110px]"
                 />
               </a>
             </div>
