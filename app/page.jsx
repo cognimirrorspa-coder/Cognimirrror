@@ -192,6 +192,37 @@ export default function LandingPage() {
                   <span>Ver Video</span>
                 </button>
               </div>
+
+              {/* Bloque Institucional Hero: Proyecto apoyado por CDPR Los Lagos + CORFO 2024 (Blanco sobre fondo oscuro) */}
+              <div className="pt-4 sm:pt-6 flex flex-wrap items-center gap-6 sm:gap-10">
+                <a
+                  href="https://www.fomentoloslagos.cl/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Proyecto apoyado por Comité de Desarrollo Productivo Regional Los Lagos por CORFO"
+                  className="flex items-center justify-center p-1.5"
+                >
+                  <img
+                    src="/institucional/ApoyadoPor_LOSLAGOS_Blanco.png"
+                    alt="Proyecto apoyado por Comité Desarrollo Productivo Los Lagos por CORFO"
+                    className="w-[180px] sm:w-[215px] md:w-[235px] h-auto object-contain"
+                  />
+                </a>
+
+                <a
+                  href="https://www.corfo.cl/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="CORFO - Corporación de Fomento de la Producción"
+                  className="flex items-center justify-center p-1.5"
+                >
+                  <img
+                    src="/institucional/logo_corfo2024_blanco.png"
+                    alt="CORFO - Gobierno de Chile"
+                    className="w-[100px] sm:w-[115px] md:w-[125px] h-auto object-contain min-w-[90px]"
+                  />
+                </a>
+              </div>
             </div>
           </div>
         </div>
