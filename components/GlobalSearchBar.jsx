@@ -123,16 +123,6 @@ export default function GlobalSearchBar({
       }
     },
     {
-      id: 'mod-remote',
-      type: 'modulo',
-      title: 'Evaluación Remota Tele-PIE',
-      category: 'Atención a Distancia',
-      description: 'Sesión telemática para estudiantes en aula hospitalaria o remoto',
-      icon: Wifi,
-      color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
-      action: () => { router.push('/remote-eval?token=demo-token'); setIsOpen(false); }
-    },
-    {
       id: 'mod-usuarios',
       type: 'modulo',
       title: 'Gestión de Usuarios y Roles',

@@ -550,9 +550,43 @@ export default function ReactionGame({
           isKeyboardMode: Boolean(isKeyboardMode),
           modo_evaluacion: isKeyboardMode ? 'teclado_sin_cubo' : 'cubo_bluetooth',
           cubo_conectado: !isKeyboardMode,
-          inputMode: isKeyboardMode ? 'teclado' : 'cubo_ble'
+          inputMode: isKeyboardMode ? 'teclado' : 'cubo_ble',
+          rawTurnsData: results
         },
-        rawTurnsData: results
+        rawTurnsData: results,
+        stats: {
+          tiempo_total: Math.round(timeTotal),
+          aciertos_rojo: aciertosRojo,
+          aciertos_naranja: aciertosNaranja,
+          errores_falsos: nogoFails,
+          tiempo_promedio_por_mano: {
+            L: avgL,
+            R: avgR
+          },
+          averageReactionTime: Math.round(((avgL || 0) + (avgR || 0)) / ((avgL && avgR) ? 2 : 1)) || 0,
+          sdReactionTime,
+          inhibitoryControl,
+          inhibitionCost,
+          fatigueIndex,
+          asymmetryDelta,
+          avgFirstHalf: Math.round(avgFirstHalf),
+          avgSecondHalf: Math.round(avgSecondHalf),
+          game_duration_ms: gameDuration,
+          session_duration_ms: sessionDuration,
+          max_streak: maxStreak,
+          nogoTotal,
+          nogoSuccess,
+          nogoFails,
+          totalTrials: results.length,
+          goTrials: results.filter(r => r.type === 'GO').length,
+          omissions: results.filter(r => r.type === 'GO' && r.timeout).length,
+          commissions: results.filter(r => r.type === 'GO' && r.errors > 0).length,
+          isKeyboardMode: Boolean(isKeyboardMode),
+          modo_evaluacion: isKeyboardMode ? 'teclado_sin_cubo' : 'cubo_bluetooth',
+          cubo_conectado: !isKeyboardMode,
+          inputMode: isKeyboardMode ? 'teclado' : 'cubo_ble',
+          rawTurnsData: results
+        }
       };
 
       let savedSession = null;
@@ -564,7 +598,7 @@ export default function ReactionGame({
           savedSession = {
             sessionId: 'local-' + Date.now(),
             ...sessionData,
-            stats: sessionData.metrics
+            stats: { ...sessionData.metrics, rawTurnsData: results }
           };
         }
       } else {

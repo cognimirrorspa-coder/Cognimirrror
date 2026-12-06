@@ -6,7 +6,6 @@ import { usePatientsDB } from '../hooks/usePatientsDB';
 import StudentEvolutionDashboard from './StudentEvolutionDashboard';
 import ReactionDashboard from './ReactionDashboard';
 import MemoryDashboard from './MemoryDashboard';
-import RemoteEvalGenerator from './RemoteEvalGenerator';
 import {
   ArrowLeft, Activity, Brain, Calendar, Clock, ChevronRight,
   TrendingUp, Save, ClipboardList, Plus, Trash2, Wifi, Sparkles,
@@ -20,14 +19,13 @@ export default function FichaEstudiantePIE({
   isDark = true
 }) {
   const router = useRouter();
-  const { updatePatient, purgePatientArco } = usePatientsDB();
+  const { updatePatient, purgePatientArco, deleteSession } = usePatientsDB();
 
   const [activeTab, setActiveTab] = useState('evolucion'); // 'evolucion' | 'historial' | 'expediente'
   const [activeTestType, setActiveTestType] = useState('general'); // 'general' | 'reaction' | 'memory' | 'single_face' | 'bilateral_pure' | 'checklist'
   const [searchTerm, setSearchTerm] = useState('');
   const [filterLabel, setFilterLabel] = useState('All');
   const [selectedSessionRecord, setSelectedSessionRecord] = useState(null);
-  const [isRemoteEvalOpen, setIsRemoteEvalOpen] = useState(false);
 
   // Formulario Ficha Escolar
   const [fechaNacimiento, setFechaNacimiento] = useState(student?.fechaNacimiento || '');
@@ -364,6 +362,10 @@ export default function FichaEstudiantePIE({
             <ClipboardList className="w-4 h-4" />
             <span>Expediente Escolar PIE</span>
           </button>
+          <a href="/documentos-pie" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition-all cursor-pointer shadow-sm">
+            <FileText className="w-3.5 h-3.5 text-amber-400" />
+            <span>Documentos Oficiales FUDEI (Editables)</span>
+          </a>
         </div>
 
         {/* Filtro de Batería (General, Reaction, Memory, Go/No-Go, Bilateral, Checklist) */}
@@ -561,17 +563,34 @@ export default function FichaEstudiantePIE({
                               </span>
                             ) : (
                               <span>
-                                {session.stats?.averageReactionTime ||
-                                  Math.round(((session.stats?.tiempo_promedio_por_mano?.L || 0) + (session.stats?.tiempo_promedio_por_mano?.R || 0)) / 2) ||
-                                  '-'} ms
+                                {cat === 'memory'
+                                  ? `${session.stats?.avgLatencyMs || session.stats?.averageLatencyMs || session.stats?.averageReactionTime || '-'} ms${session.stats?.maxLevelReached ? ` · Nivel ${session.stats.maxLevelReached}` : ''}`
+                                  : `${session.stats?.averageReactionTime ||
+                                      Math.round(((session.stats?.tiempo_promedio_por_mano?.L || 0) + (session.stats?.tiempo_promedio_por_mano?.R || 0)) / 2) ||
+                                      '-'} ms`}
                               </span>
                             )}
                           </td>
                           <td className="px-5 py-4 text-right">
                             {!isCheck ? (
-                              <span className="inline-flex items-center gap-1 text-xs font-bold text-indigo-400 opacity-80 group-hover:opacity-100 group-hover:translate-x-1 transition-all">
-                                Radiografía <ChevronRight className="w-3.5 h-3.5" />
-                              </span>
+                              <div className="inline-flex items-center gap-3 justify-end">
+                                <span className="inline-flex items-center gap-1 text-xs font-bold text-indigo-400 opacity-80 group-hover:opacity-100 group-hover:translate-x-1 transition-all">
+                                  Radiografía <ChevronRight className="w-3.5 h-3.5" />
+                                </span>
+                                <button
+                                  type="button"
+                                  title="Eliminar muestra / sesión"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    if (window.confirm('¿Eliminar esta muestra del historial del estudiante?')) {
+                                      deleteSession(student.id, session.sessionId);
+                                    }
+                                  }}
+                                  className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
                             ) : (
                               <span className="text-[10px] text-slate-500 font-mono">
                                 Diario
@@ -860,7 +879,7 @@ export default function FichaEstudiantePIE({
       {selectedSessionRecord && (
         <div className="fixed inset-0 z-[9999] bg-[#07080f]/95 backdrop-blur-md overflow-y-auto p-4 flex flex-col">
           <div className="max-w-6xl mx-auto w-full flex-1 py-4">
-            {activeTestType === 'reaction' ? (
+            {((selectedSessionRecord.testType !== 'memory') && getSessionCategory(selectedSessionRecord) !== 'memory') ? (
               <ReactionDashboard
                 playerName={student.name}
                 date={selectedSessionRecord.date}
@@ -888,10 +907,7 @@ export default function FichaEstudiantePIE({
         </div>
       )}
 
-      {/* Modal: Generador de Evaluación Remota */}
-      {isRemoteEvalOpen && (
-        <RemoteEvalGenerator onClose={() => setIsRemoteEvalOpen(false)} />
-      )}
+
 
       {/* Modal: Eliminación Total por Derechos ARCO (Ley 21.719) */}
       {showArcoModal && (

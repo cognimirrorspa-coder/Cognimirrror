@@ -4,16 +4,39 @@ import { useAuth } from '../contexts/AuthContext';
 
 let isSyncingGlobal = false;
 
+const isInvalidErrorSession = (s) => {
+  if (!s) return true;
+  if (s.intentoValido === false) return true;
+  const st = s.stats || {};
+  const type = (s.testType || '').toLowerCase();
+  if (type === 'bateria_completa_n10' || type === 'validacion_n10_completa') return false;
+  const lr = st.tiempo_promedio_por_mano;
+  const avg = Number(
+    st.averageReactionTime ||
+    (lr ? Math.round(((lr.L || 0) + (lr.R || 0)) / 2) : 0) ||
+    st.avgLatencyMs ||
+    st.averageLatencyMs ||
+    0
+  );
+  const turns = s.rawTurnsData || st.rawTurnsData || [];
+  // Filtrar muestras rotas sin latencia ni ensayos (ej. sesiones abortadas de Modo Teclado)
+  if ((!avg || avg <= 0) && turns.length === 0) return true;
+  if ((s.clinicalLabel || '').includes('Modo Teclado') && (!avg || avg <= 0)) return true;
+  return false;
+};
+
 const deduplicateSessions = (sessions) => {
   if (!sessions) return [];
-  return sessions.filter((s, index, self) => 
-    self.findIndex(x => 
-      (x.sessionId && s.sessionId && x.sessionId === s.sessionId) || 
-      (x.testType === s.testType && 
-       x.attemptNumber === s.attemptNumber && 
-       x.clinicalLabel === s.clinicalLabel)
-    ) === index
-  );
+  return sessions
+    .filter(s => !isInvalidErrorSession(s))
+    .filter((s, index, self) => 
+      self.findIndex(x => 
+        (x.sessionId && s.sessionId && x.sessionId === s.sessionId) || 
+        (x.testType === s.testType && 
+         x.attemptNumber === s.attemptNumber && 
+         x.clinicalLabel === s.clinicalLabel)
+      ) === index
+    );
 };
 
 export function usePatientsDB() {
@@ -119,8 +142,8 @@ export function usePatientsDB() {
 
   const fetchPatients = useCallback(async () => {
     // 1. Ejecutar sincronización en segundo plano antes de consultar
-    if (user && typeof window !== 'undefined' && navigator.onLine) {
-      syncOfflineDataToSupabase(user.id).catch(() => {});
+    if (typeof window !== 'undefined' && navigator.onLine) {
+      syncOfflineDataToSupabase(user?.id || null).catch(() => {});
     }
 
     try {
@@ -454,7 +477,7 @@ export function usePatientsDB() {
     }
 
     // 3. Intentar guardar en Supabase si hay conexión
-    if (isOnline && user) {
+    if (isOnline) {
       try {
         const partes = (patientData.name || '').trim().split(' ');
         const nombre = partes[0] || 'Estudiante';
@@ -574,42 +597,87 @@ export function usePatientsDB() {
       }
     }
 
-    // Intentar sincronizar en Supabase si hay conexión y no es paciente puramente local
-    if (isOnline && user && !patientId.startsWith('local-')) {
+    // Intentar sincronizar en Supabase si hay conexión a internet
+    if (isOnline) {
       try {
-        const { data, error } = await supabase
-          .from('sesiones_clinicas')
-          .insert([{
-            id_paciente: patientId,
-            tipo_test: sessionData.testType || 'reaction',
-            intento_numero: sessionData.attemptNumber || 1,
-            etiqueta_clinica: sessionData.clinicalLabel || 'Evaluación Oficial',
-            estadisticas_json: sessionData.metrics || sessionData.stats || {},
-            etiqueta_estudio: sessionData.etiquetaEstudio || null,
-            id_sujeto: sessionData.idSujeto || null,
-            intento_valido: sessionData.intentoValido !== false
-          }])
-          .select()
-          .single();
+        let targetPatientId = patientId;
 
-        if (!error && data) {
-          const syncedSession = {
-            ...newSession,
-            sessionId: data.id
-          };
-          setPatients(prev => prev.map(p => {
-            if (p.id === patientId) {
-              return {
-                ...p,
-                sessions: (p.sessions || []).map(s => s.sessionId === localSessId ? syncedSession : s)
-              };
+        // Si el paciente aún tiene id local, sincronizarlo o crearlo en Supabase primero
+        if (targetPatientId.startsWith('local-')) {
+          const currentPatient = patients.find(p => p.id === patientId);
+          if (currentPatient) {
+            const partes = (currentPatient.name || '').trim().split(' ');
+            const nombre = partes[0] || 'Estudiante';
+            const apellido = partes.length > 1 ? partes.slice(1).join(' ') : '';
+            const institucionId = profile?.institucion_id || profile?.colegio_id || 'd70a4c28-98e3-4c9b-8d07-ee2c2a3cef08';
+
+            const { data: createdP } = await supabase
+              .from('pacientes')
+              .insert([{
+                nombre,
+                apellido,
+                id_sujeto: currentPatient.idSujeto || null,
+                institucion_id: institucionId,
+                diagnostico_principal: currentPatient.diagnosticoNee || currentPatient.diagnosticoPrincipal || null,
+                activo: true
+              }])
+              .select('id')
+              .maybeSingle();
+
+            if (createdP?.id) {
+              targetPatientId = createdP.id;
+              setPatients(prev => prev.map(p => p.id === patientId ? { ...p, id: createdP.id } : p));
             }
-            return p;
-          }));
-          return syncedSession;
+          }
+        }
+
+        const statsToPersist = {
+          ...(sessionData.metrics || {}),
+          ...(sessionData.stats || {}),
+          rawTurnsData: sessionData.rawTurnsData || sessionData.metrics?.rawTurnsData || sessionData.stats?.rawTurnsData || []
+        };
+
+        if (!targetPatientId.startsWith('local-')) {
+          const { data, error } = await supabase
+            .from('sesiones_clinicas')
+            .insert([{
+              id_paciente: targetPatientId,
+              id_psicologo: user?.id || null,
+              tipo_test: sessionData.testType || 'reaction',
+              intento_numero: sessionData.attemptNumber || 1,
+              etiqueta_clinica: sessionData.clinicalLabel || 'Evaluación Oficial',
+              estadisticas_json: statsToPersist,
+              etiqueta_estudio: sessionData.etiquetaEstudio || null,
+              id_sujeto: sessionData.idSujeto || null,
+              intento_valido: sessionData.intentoValido !== false
+            }])
+            .select()
+            .single();
+
+          if (!error && data) {
+            const syncedSession = {
+              ...newSession,
+              sessionId: data.id,
+              stats: statsToPersist,
+              isCloudSynced: true
+            };
+            setPatients(prev => prev.map(p => {
+              if (p.id === targetPatientId || p.id === patientId) {
+                return {
+                  ...p,
+                  id: targetPatientId,
+                  sessions: (p.sessions || []).map(s => s.sessionId === localSessId ? syncedSession : s)
+                };
+              }
+              return p;
+            }));
+            return syncedSession;
+          } else if (error) {
+            console.warn('[usePatientsDB] Error insertando sesión en Supabase:', error.message);
+          }
         }
       } catch (e) {
-        console.warn('[usePatientsDB] Sesión guardada localmente:', e.message);
+        console.warn('[usePatientsDB] Sesión guardada localmente (fallback offline):', e.message);
       }
     }
 

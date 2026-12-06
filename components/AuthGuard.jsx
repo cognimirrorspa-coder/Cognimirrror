@@ -42,7 +42,6 @@ export default function AuthGuard({ children }) {
       const active = localStorage.getItem('cognimirror_kiosco_active') === 'true';
       const isGamePath = safePath.startsWith('/reaction-game') || 
                          safePath.startsWith('/simon-game') || 
-                         safePath.startsWith('/remote-eval') || 
                          safePath.startsWith('/evaluador');
       
       // Bloquear solo si está activo el kiosco en el almacenamiento local y no estamos en una ruta de juego permitida

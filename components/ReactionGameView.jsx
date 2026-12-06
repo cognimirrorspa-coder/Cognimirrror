@@ -663,13 +663,19 @@ export default function ReactionGameView({ onExit, onGameReady, subjectId, etiqu
           onClose={() => triggerSecurity(() => setStep('menu'))}
           onOpenFullReport={() => setStep('view_report')}
           metrics={{
-            averageReactionTime: selectedRecord.stats?.averageReactionTime || selectedRecord.stats?.tiempo_total || 395,
-            sdReactionTime: selectedRecord.stats?.sdReactionTime || 34,
-            inhibitoryControl: selectedRecord.stats?.inhibitoryControl !== undefined ? selectedRecord.stats.inhibitoryControl : 92,
-            nogoFails: selectedRecord.stats?.nogoFails || 0,
-            nogoTotal: selectedRecord.stats?.nogoTotal || 4,
-            dominanceHand: selectedRecord.stats?.tiempo_promedio_por_mano?.L < selectedRecord.stats?.tiempo_promedio_por_mano?.R ? 'Mano Izquierda (Rojo)' : 'Mano Derecha (Naranja)',
-            asymmetryDelta: selectedRecord.stats?.asymmetryDelta || 45,
+            averageReactionTime: Math.round(selectedRecord.stats?.averageReactionTime || selectedRecord.stats?.tiempo_total || (selectedRecord.rawTurnsData?.length ? (selectedRecord.rawTurnsData.filter(t => t.type === 'GO' && t.time > 0).reduce((acc, t) => acc + t.time, 0) / Math.max(1, selectedRecord.rawTurnsData.filter(t => t.type === 'GO' && t.time > 0).length)) : 0)),
+            sdReactionTime: Math.round(selectedRecord.stats?.sdReactionTime || 0),
+            inhibitoryControl: selectedRecord.stats?.inhibitoryControl !== undefined 
+              ? Math.round(selectedRecord.stats.inhibitoryControl) 
+              : (selectedRecord.rawTurnsData?.filter(t => t.type === 'NOGO').length 
+                  ? Math.round((selectedRecord.rawTurnsData.filter(t => t.type === 'NOGO' && !t.fail).length / selectedRecord.rawTurnsData.filter(t => t.type === 'NOGO').length) * 100) 
+                  : 100),
+            nogoFails: selectedRecord.stats?.nogoFails ?? (selectedRecord.rawTurnsData?.filter(t => t.type === 'NOGO' && t.fail).length || 0),
+            nogoTotal: selectedRecord.stats?.nogoTotal ?? (selectedRecord.rawTurnsData?.filter(t => t.type === 'NOGO').length || 0),
+            dominanceHand: selectedRecord.stats?.tiempo_promedio_por_mano?.L && selectedRecord.stats?.tiempo_promedio_por_mano?.R
+              ? (selectedRecord.stats.tiempo_promedio_por_mano.L < selectedRecord.stats.tiempo_promedio_por_mano.R ? 'Mano Izquierda (Rojo)' : 'Mano Derecha (Naranja)')
+              : 'Perfil Bilateral',
+            asymmetryDelta: Math.round(selectedRecord.stats?.asymmetryDelta || 0),
             levelTitle: selectedRecord.clinicalLabel || 'Evaluación Oficial Reaction Mirror',
             patientName: selectedRecord.playerName || activePatient?.name || 'Estudiante'
           }}

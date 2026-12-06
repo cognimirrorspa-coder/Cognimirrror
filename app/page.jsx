@@ -192,21 +192,6 @@ export default function LandingPage() {
                   <span>Ver Video</span>
                 </button>
               </div>
-
-              {/* CORFO Logo Block */}
-              <div className="pt-3 sm:pt-4 flex flex-wrap items-center gap-4 sm:gap-6">
-                <img
-                  src="/logo-corfo.png"
-                  alt="Proyecto apoyado por CORFO"
-                  className="h-11 sm:h-14 md:h-[64px] w-auto object-contain drop-shadow-md hover:scale-105 transition-transform origin-left"
-                />
-                <div className="w-px h-9 sm:h-11 md:h-12 bg-white/15 shrink-0" />
-                <img
-                  src="/logo-corfo-los-lagos.png"
-                  alt="Comité Desarrollo Productivo Los Lagos por CORFO"
-                  className="h-10 sm:h-12 md:h-[56px] w-auto object-contain drop-shadow-[0_0_12px_rgba(255,255,255,0.12)] hover:scale-105 transition-transform origin-left"
-                />
-              </div>
             </div>
           </div>
         </div>
@@ -367,11 +352,11 @@ export default function LandingPage() {
 
           {/* Feature 1: Panel de Cumplimiento MINEDUC (Reconstruido a fidelidad total de Imagen 2) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            
+
             {/* Izquierda: Panel Mockup de Informes de Cumplimiento (MINEDUC Decreto 170) */}
             <div className="lg:col-span-7 w-full">
               <div className="bg-[#0b101d]/90 backdrop-blur-xl border border-blue-500/20 rounded-2xl p-5 md:p-6 shadow-[0_0_40px_rgba(0,0,0,0.6)] relative overflow-hidden group">
-                
+
                 {/* Header del Panel */}
                 <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
                   <h4 className="text-sm md:text-base font-bold text-white tracking-wide flex items-center gap-2">
@@ -384,7 +369,7 @@ export default function LandingPage() {
 
                 {/* Grid Interior: Documento PDF + Controles y Gráficos */}
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
-                  
+
                   {/* Columna Izquierda: Documento PDF Estilo Hoja Oficial MINEDUC */}
                   <div className="md:col-span-6 bg-white rounded-xl p-4 text-slate-900 shadow-2xl flex flex-col justify-between min-h-[310px] border border-slate-300 relative overflow-hidden">
                     {/* Encabezado con Escudo / Gobierno de Chile */}
@@ -441,10 +426,10 @@ export default function LandingPage() {
 
                   {/* Columna Derecha: Tarjetas de Métricas + Control de Selección + Descarga */}
                   <div className="md:col-span-6 flex flex-col justify-between gap-3">
-                    
+
                     {/* Fila Superior: Sub-tarjetas side-by-side */}
                     <div className="grid grid-cols-2 gap-2 flex-1">
-                      
+
                       {/* Sub-tarjeta A: Gráfico Ahorro de Tiempo */}
                       <div className="bg-[#101524] p-3 rounded-xl border border-white/10 flex flex-col justify-between">
                         <div className="text-[8px] font-bold text-slate-400 uppercase tracking-wide leading-tight text-left">
@@ -470,7 +455,7 @@ export default function LandingPage() {
 
                       {/* Sub-tarjeta B: Flow de Selección, Generación y Descargar Decreto 170 (Fidelidad 1:1 Imagen 2) */}
                       <div className="bg-[#101524] p-3 rounded-xl border border-white/10 flex flex-col justify-between text-left relative overflow-hidden">
-                        
+
                         {/* Paso 1: Seleccionar Estudiante */}
                         <div>
                           <div className="text-[9px] font-bold text-white mb-1">
@@ -540,7 +525,7 @@ export default function LandingPage() {
             <div className="lg:col-span-5 text-left space-y-6 relative">
               {/* Overlay de código cibernético en el fondo derecho */}
               <div className="absolute -inset-4 bg-gradient-to-r from-blue-500/5 to-purple-500/5 rounded-3xl blur-xl pointer-events-none -z-10" />
-              
+
               <h3 className="text-3xl md:text-4xl lg:text-5xl font-black text-white leading-[1.15] tracking-tight drop-shadow-md">
                 Cumplimiento MINEDUC Sin Esfuerzo, con un Solo Click
               </h3>
@@ -684,63 +669,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ===== SECCIÓN 4: RESPALDO INSTITUCIONAL ===== */}
-      <section id="respaldo-institucional" className="py-10 sm:py-14 px-4 relative flex flex-col items-center justify-center">
-        <div className="w-full max-w-4xl mx-auto flex flex-col items-center text-center space-y-5 sm:space-y-6">
-          {/* Línea Divisora Superior */}
-          <div className="w-full h-px bg-white/10" />
-
-          {/* Encabezado Institucional */}
-          <div className="text-center space-y-1.5">
-            <h2 className="text-lg md:text-2xl font-bold tracking-[0.18em] text-slate-100 uppercase">
-              RESPALDO INSTITUCIONAL
-            </h2>
-            <p className="text-[10px] md:text-xs font-mono tracking-[0.3em] text-slate-400 uppercase">
-              CON EL APOYO DE
-            </p>
-          </div>
-
-          {/* Tarjeta Oscura Institucional con Logos Centrados */}
-          <div className="w-full bg-[#0c1424]/90 backdrop-blur-md border border-white/10 rounded-2xl p-6 md:p-8 shadow-xl flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-10 min-h-[140px] md:min-h-[170px]">
-            <a
-              href="https://www.corfo.cl/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center justify-center"
-            >
-              <img
-                src="/logo-corfo.png"
-                alt="Proyecto apoyado por CORFO"
-                className="h-20 md:h-24 max-h-[100px] md:max-h-[120px] w-auto object-contain drop-shadow-[0_0_20px_rgba(255,255,255,0.15)] group-hover:scale-[1.03] transition-transform duration-300"
-              />
-            </a>
-
-            <div className="w-24 h-px sm:w-px sm:h-16 bg-white/10 shrink-0" />
-
-            <a
-              href="https://www.corfo.cl/sites/cpp/los-lagos"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center justify-center"
-            >
-              <img
-                src="/logo-corfo-los-lagos.png"
-                alt="Comité Desarrollo Productivo Los Lagos por CORFO"
-                className="h-16 md:h-20 max-h-[84px] md:max-h-[100px] w-auto object-contain drop-shadow-[0_0_20px_rgba(255,255,255,0.12)] group-hover:scale-[1.03] transition-transform duration-300"
-              />
-            </a>
-          </div>
-
-          {/* Texto Inferior */}
-          <p className="text-center text-base md:text-xl font-semibold text-slate-100 tracking-wide">
-            Cofinanciados por el Estado de Chile
-          </p>
-
-          {/* Línea Divisora Inferior */}
-          <div className="w-full h-px bg-white/10" />
-        </div>
-      </section>
-
       {/* ===== SECCIÓN 4.5: VALIDACIÓN POR EL ECOSISTEMA ===== */}
       <section id="about" className="py-10 sm:py-14 border-t border-b border-white/5 text-center px-4">
         <div className="container mx-auto max-w-5xl">
@@ -754,11 +682,10 @@ export default function LandingPage() {
               <button
                 key={tabName}
                 onClick={() => setActiveValidationTab(idx)}
-                className={`px-3 py-1.5 rounded-xl text-[10px] font-bold font-mono transition-all ${
-                  activeValidationTab === idx
+                className={`px-3 py-1.5 rounded-xl text-[10px] font-bold font-mono transition-all ${activeValidationTab === idx
                     ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
                     : 'bg-white/5 text-slate-400 hover:text-white border border-white/5'
-                }`}
+                  }`}
               >
                 {tabName}
               </button>
@@ -925,6 +852,28 @@ export default function LandingPage() {
       {/* ===== FOOTER ===== */}
       <footer className="bg-slate-950 text-slate-400 py-16 px-4 border-t border-white/5">
         <div className="container mx-auto max-w-6xl">
+
+          {/* ===== BLOQUE PATROCINADORES / FINANCIAMIENTO INSTITUCIONAL (CDPR LOS LAGOS / CORFO 2024 - PROYECTO 26INI-317026) ===== */}
+          <div className="mb-14 pb-12 border-b border-white/10 flex flex-col items-center text-center">
+            <div className="flex items-center justify-center p-4 sm:p-6">
+              <a
+                href="https://www.fomentoloslagos.cl/"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Proyecto apoyado por Comité de Desarrollo Productivo Regional Los Lagos por CORFO"
+                className="flex items-center justify-center p-3"
+              >
+                <img
+                  src="/institucional/ApoyadoPor_LOSLAGOS_Blanco.png"
+                  alt="Proyecto apoyado por Comité Desarrollo Productivo Los Lagos por CORFO"
+                  className="w-[210px] sm:w-[250px] md:w-[270px] h-auto object-contain"
+                />
+              </a>
+            </div>
+            <p className="text-[11px] font-mono text-slate-400 mt-2 tracking-wider">
+              Proyecto Semilla Inicia 26INI-317026 · Región de Los Lagos
+            </p>
+          </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12 text-left">
             <div className="space-y-4">
               <div className="flex items-center gap-2.5 sm:gap-3 select-none">

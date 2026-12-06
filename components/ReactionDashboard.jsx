@@ -197,21 +197,24 @@ export default function ReactionDashboard({
     }
   };
   
-  const isDemoData = !rawTurnsData || rawTurnsData.length === 0;
+  const isDemoData = (!rawTurnsData || rawTurnsData.length === 0) && (recordId === 'demo' || (!patient && !playerName));
   const actualTurnsData = useMemo(() => {
-    if (!isDemoData) return rawTurnsData;
-    return [
-      { round: 1, type: 'GO', expected: 'L', actualFace: 'L', time: 385, status: 'Ok' },
-      { round: 2, type: 'GO', expected: 'R', actualFace: 'R', time: 412, status: 'Ok' },
-      { round: 3, type: 'NOGO', expected: 'U', actualFace: null, time: 0, status: 'Ok', fail: false },
-      { round: 4, type: 'GO', expected: 'L', actualFace: 'L', time: 356, status: 'Ok' },
-      { round: 5, type: 'GO', expected: 'R', actualFace: 'L', time: 490, status: 'Error de Lado', firstMoveWrong: true },
-      { round: 6, type: 'NOGO', expected: 'D', actualFace: 'D', time: 240, status: 'Fallo de Inhibición', fail: true, isFalseStart: true },
-      { round: 7, type: 'GO', expected: 'L', actualFace: 'L', time: 395, status: 'Ok' },
-      { round: 8, type: 'GO', expected: 'R', actualFace: 'R', time: 374, status: 'Ok' },
-      { round: 9, type: 'NOGO', expected: 'U', actualFace: null, time: 0, status: 'Ok', fail: false },
-      { round: 10, type: 'GO', expected: 'L', actualFace: 'L', time: 420, status: 'Ok' }
-    ];
+    if (rawTurnsData && rawTurnsData.length > 0) return rawTurnsData;
+    if (isDemoData) {
+      return [
+        { round: 1, type: 'GO', expected: 'L', actualFace: 'L', time: 385, status: 'Ok' },
+        { round: 2, type: 'GO', expected: 'R', actualFace: 'R', time: 412, status: 'Ok' },
+        { round: 3, type: 'NOGO', expected: 'U', actualFace: null, time: 0, status: 'Ok', fail: false },
+        { round: 4, type: 'GO', expected: 'L', actualFace: 'L', time: 356, status: 'Ok' },
+        { round: 5, type: 'GO', expected: 'R', actualFace: 'L', time: 490, status: 'Error de Lado', firstMoveWrong: true },
+        { round: 6, type: 'NOGO', expected: 'D', actualFace: 'D', time: 240, status: 'Fallo de Inhibición', fail: true, isFalseStart: true },
+        { round: 7, type: 'GO', expected: 'L', actualFace: 'L', time: 395, status: 'Ok' },
+        { round: 8, type: 'GO', expected: 'R', actualFace: 'R', time: 374, status: 'Ok' },
+        { round: 9, type: 'NOGO', expected: 'U', actualFace: null, time: 0, status: 'Ok', fail: false },
+        { round: 10, type: 'GO', expected: 'L', actualFace: 'L', time: 420, status: 'Ok' }
+      ];
+    }
+    return [];
   }, [rawTurnsData, isDemoData]);
 
   const m = analyzeData(actualTurnsData);

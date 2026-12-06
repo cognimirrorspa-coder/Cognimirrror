@@ -3,7 +3,7 @@
 import { useState, useMemo } from 'react';
 import { 
   Download, FileSpreadsheet, School, Brain, Heart, Filter, 
-  CheckCircle, ShieldAlert, FileText, ChevronRight, RefreshCw, Calendar
+  CheckCircle, ShieldAlert, FileText, ChevronRight, RefreshCw, Calendar, Printer
 } from 'lucide-react';
 import { jsPDF } from 'jspdf';
 import ExcelJS from 'exceljs';
@@ -368,14 +368,29 @@ export default function ModuloReportes({
               Justificación legal de horas clínicas y subvención especial para Superintendencia.
             </p>
           </div>
-          <button
-            onClick={() => handleExportPDF('dec170')}
-            disabled={isGenerating || filteredSessions.length === 0}
-            className="mt-4 w-full py-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>Descargar Dto. 170</span>
-          </button>
+          <div className="mt-4 flex flex-col gap-1.5">
+            <button
+              onClick={() => handleExportPDF('dec170')}
+              disabled={isGenerating || filteredSessions.length === 0}
+              className="w-full py-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Descargar Dto. 170</span>
+            </button>
+            <a
+              href="/anexo-tecnico-pie"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 hover:border-slate-600 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center"
+            >
+              <Printer className="w-3 h-3 text-blue-400" />
+              <span>Ver Anexo Oficial A4 (CPM)</span>
+            </a>
+            <a href="/documentos-pie" target="_blank" rel="noopener noreferrer" className="w-full py-1.5 bg-indigo-900/40 hover:bg-indigo-800/60 text-indigo-300 border border-indigo-500/30 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center">
+              <FileText className="w-3 h-3 text-indigo-400" />
+              <span>Estudio Documental PIE / FUDEI</span>
+            </a>
+          </div>
         </div>
 
         {/* Card 2: Ficha FUDEI */}
