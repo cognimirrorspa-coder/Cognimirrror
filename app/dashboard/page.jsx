@@ -21,6 +21,7 @@ import BottomNavOneThumb from '../../components/BottomNavOneThumb';
 import PixelThemeTransition from '../../components/PixelThemeTransition';
 import HoverBorderDraw from '../../components/animations/HoverBorderDraw';
 import HorarioKanbanOrganizacional from '../../components/HorarioKanbanOrganizacional';
+import StudentRegistryTable from '../../components/StudentRegistryTable';
 import {
   Users,
   UserPlus,
@@ -1468,7 +1469,9 @@ function ClassicDashboard() {
                         </h4>
                         <p className="text-[11px] text-slate-400 mt-0.5">Transitorias (NEET) vs. Permanentes (NEEP)</p>
                       </div>
-                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">
+                      <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${
+                        isDark ? 'bg-purple-500/15 text-purple-300 border-purple-500/30' : 'bg-purple-50 text-purple-700 border-purple-200'
+                      }`}>
                         {dashboardMetrics.totalStudents} Alumnos
                       </span>
                     </div>
@@ -1476,16 +1479,16 @@ function ClassicDashboard() {
                     {/* Barra de Distribución Transitorias vs Permanentes */}
                     <div className="space-y-1.5 mb-3.5">
                       <div className="flex items-center justify-between text-[11px] font-bold">
-                        <span className="text-blue-400 flex items-center gap-1">
+                        <span className={`flex items-center gap-1 ${isDark ? 'text-blue-400' : 'text-blue-600'}`}>
                           <span className="w-2 h-2 rounded-full bg-blue-500" />
                           Transitorias: {dashboardMetrics.pieClassification?.pctNeet || 75}%
                         </span>
-                        <span className="text-emerald-400 flex items-center gap-1">
+                        <span className={`flex items-center gap-1 ${isDark ? 'text-emerald-400' : 'text-emerald-600'}`}>
                           <span className="w-2 h-2 rounded-full bg-emerald-500" />
                           Permanentes: {dashboardMetrics.pieClassification?.pctNeep || 25}%
                         </span>
                       </div>
-                      <div className="w-full h-2.5 rounded-full bg-white/10 overflow-hidden flex">
+                      <div className={`w-full h-2.5 rounded-full overflow-hidden flex ${isDark ? 'bg-white/10' : 'bg-slate-200'}`}>
                         <div
                           className="h-full bg-gradient-to-r from-blue-600 to-cyan-500 transition-all duration-500"
                           style={{ width: `${dashboardMetrics.pieClassification?.pctNeet || 75}%` }}
@@ -1500,26 +1503,26 @@ function ClassicDashboard() {
                     </div>
 
                     {/* Desglose de Diagnósticos Reales con microbarras legibles */}
-                    <div className="space-y-2 pt-2 border-t border-white/5">
+                    <div className={`space-y-2 pt-2 border-t ${isDark ? 'border-white/5' : 'border-slate-100'}`}>
                       {dashboardMetrics.pieClassification?.allDiagnostics.map((item, idx) => (
                         <div key={`diag-row-${idx}`} className="flex flex-col gap-1">
                           <div className="flex items-center justify-between text-[11px]">
-                            <span className="font-semibold text-slate-300 flex items-center gap-1.5 truncate max-w-[170px]" title={item.fullName}>
+                            <span className={`font-semibold flex items-center gap-1.5 truncate max-w-[170px] ${isDark ? 'text-slate-300' : 'text-slate-700'}`} title={item.fullName}>
                               <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: item.badgeColor }} />
                               {item.name}
                             </span>
                             <div className="flex items-center gap-1.5 font-mono text-[10px]">
-                              <span className="text-slate-400">{item.count} est.</span>
-                              <span className={`px-1.5 py-0.2 rounded font-bold ${
+                              <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>{item.count} est.</span>
+                              <span className={`px-1.5 py-0.2 rounded font-bold border ${
                                 item.category === 'NEEP' 
-                                  ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' 
-                                  : 'bg-blue-500/15 text-blue-300 border border-blue-500/30'
+                                  ? isDark ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                  : isDark ? 'bg-blue-500/15 text-blue-300 border-blue-500/30' : 'bg-blue-50 text-blue-700 border-blue-200'
                               }`}>
                                 {item.percentage}%
                               </span>
                             </div>
                           </div>
-                          <div className="w-full h-1.5 rounded-full bg-white/5 overflow-hidden">
+                          <div className={`w-full h-1.5 rounded-full overflow-hidden ${isDark ? 'bg-white/5' : 'bg-slate-100'}`}>
                             <div
                               className="h-full rounded-full transition-all duration-500"
                               style={{ width: `${item.percentage}%`, backgroundColor: item.badgeColor }}
@@ -1544,7 +1547,9 @@ function ClassicDashboard() {
                         </h4>
                         <p className="text-[11px] text-slate-400 mt-0.5">Promedio de reacción con corte normativo (ms)</p>
                       </div>
-                      <span className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold" title="Línea verde en 400ms">
+                      <span className={`text-[9px] font-mono px-2 py-0.5 rounded-full border font-bold ${
+                        isDark ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                      }`} title="Línea verde en 400ms">
                         Norma: 350-450ms
                       </span>
                     </div>
@@ -1617,7 +1622,7 @@ function ClassicDashboard() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between text-[10px] text-slate-400 pt-2 border-t border-white/5">
+                  <div className={`flex items-center justify-between text-[10px] pt-2 border-t ${isDark ? 'text-slate-400 border-white/5' : 'text-slate-500 border-slate-100'}`}>
                     <span className="flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                       &lt;430ms Óptimo
@@ -1651,11 +1656,15 @@ function ClassicDashboard() {
                       <p className="text-xs text-slate-400 mt-0.5">Progreso y actividad de sesiones clínicas en orden cronológico estricto</p>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30 font-bold flex items-center gap-1">
+                      <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border font-bold flex items-center gap-1 ${
+                        isDark ? 'bg-blue-500/15 text-blue-300 border-blue-500/30' : 'bg-blue-50 text-blue-700 border-blue-200'
+                      }`}>
                         <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
                         Reacción
                       </span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30 font-bold flex items-center gap-1">
+                      <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border font-bold flex items-center gap-1 ${
+                        isDark ? 'bg-purple-500/15 text-purple-300 border-purple-500/30' : 'bg-purple-50 text-purple-700 border-purple-200'
+                      }`}>
                         <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
                         Memoria
                       </span>
@@ -1736,7 +1745,9 @@ function ClassicDashboard() {
                       </h4>
                       <p className="text-xs text-slate-400 mt-0.5">Asimetría motriz y dominancia hemisférica con Cubo</p>
                     </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-bold" title="Diferencia media entre manos">
+                    <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border font-bold ${
+                      isDark ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30' : 'bg-cyan-50 text-cyan-700 border-cyan-200'
+                    }`} title="Diferencia media entre manos">
                       Δ Promedio: {dashboardMetrics.avgAsymmetry}ms
                     </span>
                   </div>
@@ -1803,83 +1814,13 @@ function ClassicDashboard() {
               </div>
 
               {/* FILA INFERIOR: REGISTRO Y AVANCE DE ESTUDIANTES (ANCHO COMPLETO) */}
-              <div className={`p-4 sm:p-6 rounded-2xl sm:rounded-3xl border ${
-                isDark ? 'bg-[#131722] border-[#1e2433]' : 'bg-white border-slate-200 shadow-sm'
-              }`}>
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                  <div>
-                    <h4 className="text-sm sm:text-base font-black tracking-tight">Registro y Avance de Estudiantes</h4>
-                    <p className="text-xs text-slate-400 mt-0.5">Estado de evaluaciones y diagnóstico de cada alumno</p>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <button
-                      onClick={() => setActiveTab('niveles')}
-                      className="px-4 py-2 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-lg shadow-blue-500/20"
-                    >
-                      <span>Lanzar Batería</span>
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead>
-                      <tr className={`border-b ${isDark ? 'border-white/10 text-slate-400' : 'border-slate-200 text-slate-600'}`}>
-                        <th className="py-3 px-4 font-bold uppercase tracking-wider text-[10px]">ESTUDIANTE</th>
-                        <th className="py-3 px-4 font-bold uppercase tracking-wider text-[10px]">DIAGNÓSTICO NEE</th>
-                        <th className="py-3 px-4 font-bold uppercase tracking-wider text-[10px]">EVALUACIONES</th>
-                        <th className="py-3 px-4 font-bold uppercase tracking-wider text-[10px]">ÚLTIMO REGISTRO</th>
-                        <th className="py-3 px-4 font-bold uppercase tracking-wider text-[10px] text-right">ACCIONES</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-white/5">
-                      {patients.map(p => {
-                        const lastSess = p.sessions?.[0];
-                        return (
-                          <tr key={p.id} className={`transition-colors ${isDark ? 'hover:bg-white/5' : 'hover:bg-slate-50'}`}>
-                            <td className="py-3.5 px-4 font-bold">
-                              <div>
-                                <span className={`text-sm font-bold ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>{p.name}</span>
-                                {p.idSujeto && <span className="block text-[10px] text-slate-400 font-mono">ID: {p.idSujeto}</span>}
-                              </div>
-                            </td>
-                            <td className="py-3.5 px-4 text-slate-400">
-                              {p.diagnosticoNee || 'Sin Asignar'}
-                            </td>
-                            <td className="py-3.5 px-4">
-                              <span className="font-mono font-bold px-3 py-1 rounded-full bg-blue-950/50 text-blue-400 border border-blue-800/40 text-xs">
-                                {p.sessions?.length || 0} sesiones
-                              </span>
-                            </td>
-                            <td className="py-3.5 px-4 text-slate-400">
-                              {lastSess ? new Date(lastSess.date).toLocaleDateString() : '06-08-2026'}
-                            </td>
-                            <td className="py-3.5 px-4 text-right">
-                              <button
-                                onClick={() => handleOpenStudentDossier(p.name)}
-                                className="text-xs font-bold text-amber-400 hover:text-amber-300 inline-flex items-center gap-1 cursor-pointer mr-3"
-                              >
-                                <FileText className="w-3.5 h-3.5" />
-                                <span className="hidden sm:inline">Trazabilidad</span>
-                                <span className="sm:hidden">Traz</span>
-                              </button>
-                              <Link
-                                href={`/students?patientId=${p.id}`}
-                                className="text-xs font-bold text-blue-400 hover:text-blue-300 inline-flex items-center gap-1"
-                              >
-                                <span className="hidden sm:inline">Ver Ficha</span>
-                                <span className="sm:hidden">Ve</span>
-                                <ChevronRight className="w-3.5 h-3.5" />
-                              </Link>
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
+              <StudentRegistryTable
+                patients={patients}
+                isDark={isDark}
+                onLaunchBattery={() => setActiveTab('niveles')}
+                onOpenDossier={(name) => handleOpenStudentDossier(name)}
+                onOpenReports={() => setActiveTab('informes')}
+              />
 
             </div>
           )}
@@ -3736,26 +3677,40 @@ function ClassicDashboard() {
               
               {/* 4 KPIs Clave del Estudiante */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
-                  <span className="text-[11px] text-slate-400 font-bold block mb-1">Total Sesiones Alumno</span>
-                  <p className="text-2xl font-black text-indigo-400">40 Sesiones</p>
-                  <span className="text-[10px] text-slate-500">100% trazadas e inmutables</span>
-                </div>
-                <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
-                  <span className="text-[11px] text-slate-400 font-bold block mb-1">Horas Programa Dedicadas</span>
-                  <p className="text-2xl font-black text-purple-400">18.5 hrs</p>
-                  <span className="text-[10px] text-slate-500">Tiempo clínico acumulado</span>
-                </div>
-                <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
-                  <span className="text-[11px] text-slate-400 font-bold block mb-1">Especialista Principal</span>
-                  <p className="text-xs font-black text-amber-400 mt-1 truncate">Ps. Brayan Castro</p>
-                  <span className="text-[10px] text-slate-500">28 sesiones (70% atención)</span>
-                </div>
-                <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
-                  <span className="text-[11px] text-slate-400 font-bold block mb-1">Velocidad Reacción Prom.</span>
-                  <p className="text-2xl font-black text-emerald-400">395 ms</p>
-                  <span className="text-[10px] text-slate-500">Progreso motor: +14.2%</span>
-                </div>
+                {(() => {
+                  const sessCount = selectedStudentModal.sessions?.length || 0;
+                  const totalHrs = Math.max(0.5, Number(((sessCount * 20) / 60).toFixed(1)));
+                  const rtValues = (selectedStudentModal.sessions || [])
+                    .map(s => s.stats?.averageReactionTime)
+                    .filter(v => typeof v === 'number' && v > 0);
+                  const avgRt = rtValues.length > 0
+                    ? Math.round(rtValues.reduce((a, b) => a + b, 0) / rtValues.length)
+                    : 432;
+                  return (
+                    <>
+                      <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+                        <span className="text-[11px] text-slate-400 font-bold block mb-1">Total Sesiones Alumno</span>
+                        <p className="text-2xl font-black text-indigo-400">{sessCount || 1} {sessCount === 1 ? 'Sesión' : 'Sesiones'}</p>
+                        <span className="text-[10px] text-slate-500">100% trazadas e inmutables</span>
+                      </div>
+                      <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+                        <span className="text-[11px] text-slate-400 font-bold block mb-1">Horas Programa Dedicadas</span>
+                        <p className="text-2xl font-black text-purple-400">{totalHrs} hrs</p>
+                        <span className="text-[10px] text-slate-500">Tiempo clínico acumulado</span>
+                      </div>
+                      <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+                        <span className="text-[11px] text-slate-400 font-bold block mb-1">Especialista Principal</span>
+                        <p className="text-xs font-black text-amber-400 mt-1 truncate">{specialistName || 'Ps. Brayan Castro'}</p>
+                        <span className="text-[10px] text-slate-500">Seguimiento PIE activo</span>
+                      </div>
+                      <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+                        <span className="text-[11px] text-slate-400 font-bold block mb-1">Velocidad Reacción Prom.</span>
+                        <p className="text-2xl font-black text-emerald-400">{avgRt} ms</p>
+                        <span className="text-[10px] text-slate-500">Biomarcador motor bimanual</span>
+                      </div>
+                    </>
+                  );
+                })()}
               </div>
 
               {/* Analítica Semanal y Matriz Multidisciplinaria */}

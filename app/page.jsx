@@ -406,7 +406,12 @@ export default function LandingPage() {
                     {/* Encabezado con Escudo / Gobierno de Chile */}
                     <div className="flex items-start justify-between border-b border-slate-200 pb-2 mb-2">
                       <div className="flex items-center gap-1.5">
-                        <div className="w-4 h-4 rounded-full bg-blue-600 flex items-center justify-center text-[8px] text-white font-bold">🇨🇱</div>
+                        <div className="w-5 h-5 rounded border border-slate-200 overflow-hidden grid grid-cols-2 shrink-0" aria-hidden="true">
+                          <div className="bg-[#005B9E] flex items-center justify-center">
+                            <span className="text-[6px] text-white leading-none">★</span>
+                          </div>
+                          <div className="bg-[#E5383B]" />
+                        </div>
                         <div className="text-[7px] font-mono leading-tight text-slate-800">
                           <span className="font-bold block">GOBIERNO DE CHILE</span>
                           <span>Ministerio de Educación</span>

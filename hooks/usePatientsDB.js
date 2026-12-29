@@ -232,6 +232,7 @@ export function usePatientsDB() {
 
         const resolvedCursoNombre = cObj?.nombre_completo || 
           (cObj?.nivel && cObj?.letra ? `${cObj.nivel} ${cObj.letra}` : null) || 
+          p.curso ||
           (p.curso_id ? 'Curso Asignado' : '1° Básico A');
 
         const resolvedCursoNivel = cObj?.nivel || (resolvedCursoNombre ? resolvedCursoNombre.replace(/\s+[A-D]$/, '') : '1° Básico');
@@ -310,6 +311,172 @@ export function usePatientsDB() {
       };
     });
 
+      // Cohorte institucional base (enriquecida con cursos, edades y telemetría bimanual)
+      const defaultCohort = [
+        {
+          id: 'student-01',
+          name: 'Mateo Silva Gómez',
+          idSujeto: 'SUJ-2026-01',
+          fechaNacimiento: '2016-04-12',
+          diagnosticoNee: 'TDAH (Déficit Atencional)',
+          tipoNee: 'NEET',
+          curso: '4° Básico B',
+          cursoNombre: '4° Básico B',
+          cursoNivel: '4° Básico',
+          cursoLetra: 'B',
+          colegioId: profile?.colegio_id || 'colegio-demo',
+          createdAt: '2026-08-20T10:00:00.000Z',
+          sessions: [
+            {
+              sessionId: 'sess-01',
+              testType: 'reaction',
+              attemptNumber: 1,
+              clinicalLabel: 'Evaluación Inicial',
+              date: '2026-08-22T11:30:00.000Z',
+              stats: {
+                averageReactionTime: 510,
+                tiempo_promedio_por_mano: { L: 545, R: 475 },
+                totalErrors: 3,
+                totalOmissions: 2,
+                score: 84
+              }
+            },
+            {
+              sessionId: 'sess-01b',
+              testType: 'memory',
+              attemptNumber: 1,
+              clinicalLabel: 'Corsi Span Base',
+              date: '2026-09-10T10:15:00.000Z',
+              stats: {
+                averageReactionTime: 488,
+                tiempo_promedio_por_mano: { L: 518, R: 458 },
+                maxLevelReached: 4,
+                averageLatencyMs: 1450,
+                totalErrors: 2
+              }
+            },
+            {
+              sessionId: 'sess-01c',
+              testType: 'reaction',
+              attemptNumber: 2,
+              clinicalLabel: 'Control Inhibitorio',
+              date: '2026-10-14T11:00:00.000Z',
+              stats: {
+                averageReactionTime: 468,
+                tiempo_promedio_por_mano: { L: 496, R: 440 },
+                totalErrors: 2,
+                totalOmissions: 1,
+                score: 89
+              }
+            },
+            {
+              sessionId: 'sess-01d',
+              testType: 'reaction',
+              attemptNumber: 3,
+              clinicalLabel: 'Seguimiento Bimanual',
+              date: '2026-11-10T09:15:00.000Z',
+              stats: {
+                averageReactionTime: 455,
+                tiempo_promedio_por_mano: { L: 482, R: 428 },
+                totalErrors: 1,
+                totalOmissions: 1,
+                score: 92
+              }
+            }
+          ]
+        },
+        {
+          id: 'student-02',
+          name: 'Valentina Rojas Castro',
+          idSujeto: 'SUJ-2026-02',
+          fechaNacimiento: '2014-05-18',
+          diagnosticoNee: 'TEA Grado 1 (Autismo)',
+          tipoNee: 'NEEP',
+          curso: '6° Básico A',
+          cursoNombre: '6° Básico A',
+          cursoNivel: '6° Básico',
+          cursoLetra: 'A',
+          colegioId: profile?.colegio_id || 'colegio-demo',
+          createdAt: '2026-08-21T09:30:00.000Z',
+          sessions: [
+            {
+              sessionId: 'sess-03',
+              testType: 'reaction',
+              attemptNumber: 1,
+              clinicalLabel: 'Evaluación Bimanual',
+              date: '2026-08-24T11:40:00.000Z',
+              stats: {
+                averageReactionTime: 395,
+                tiempo_promedio_por_mano: { L: 399, R: 391 },
+                totalErrors: 0,
+                totalOmissions: 0,
+                score: 98
+              }
+            }
+          ]
+        },
+        {
+          id: 'student-03',
+          name: 'Lucas Morales Pavez',
+          idSujeto: 'SUJ-2026-03',
+          fechaNacimiento: '2017-03-09',
+          diagnosticoNee: 'DEA (Dificultad del Aprendizaje)',
+          tipoNee: 'NEET',
+          curso: '3° Básico B',
+          cursoNombre: '3° Básico B',
+          cursoNivel: '3° Básico',
+          cursoLetra: 'B',
+          colegioId: profile?.colegio_id || 'colegio-demo',
+          createdAt: '2026-08-22T12:00:00.000Z',
+          sessions: [
+            {
+              sessionId: 'sess-04',
+              testType: 'reaction',
+              attemptNumber: 1,
+              clinicalLabel: 'Control Inhibitorio',
+              date: '2026-08-25T15:20:00.000Z',
+              stats: {
+                averageReactionTime: 480,
+                tiempo_promedio_por_mano: { L: 499, R: 461 },
+                totalErrors: 3,
+                totalOmissions: 2,
+                score: 85
+              }
+            }
+          ]
+        },
+        {
+          id: 'student-04',
+          name: 'Sofía Araneda Vera',
+          idSujeto: 'SUJ-2026-04',
+          fechaNacimiento: '2015-07-22',
+          diagnosticoNee: 'FIL (Funcionamiento Limítrofe)',
+          tipoNee: 'NEET',
+          curso: '5° Básico C',
+          cursoNombre: '5° Básico C',
+          cursoNivel: '5° Básico',
+          cursoLetra: 'C',
+          colegioId: profile?.colegio_id || 'colegio-demo',
+          createdAt: '2026-08-23T11:00:00.000Z',
+          sessions: [
+            {
+              sessionId: 'sess-05',
+              testType: 'memory',
+              attemptNumber: 1,
+              clinicalLabel: 'Memoria Visoespacial',
+              date: '2026-08-25T10:05:00.000Z',
+              stats: {
+                averageReactionTime: 540,
+                tiempo_promedio_por_mano: { L: 500, R: 580 },
+                maxLevelReached: 3,
+                averageLatencyMs: 1620,
+                totalErrors: 2
+              }
+            }
+          ]
+        }
+      ];
+
       // Integrar pacientes y sesiones en caché local / offline (fusión bidireccional)
       if (typeof window !== 'undefined') {
         const stored = localStorage.getItem('cognimirror_offline_patients');
@@ -317,13 +484,31 @@ export function usePatientsDB() {
           try {
             const localOnly = JSON.parse(stored);
             localOnly.forEach(lp => {
-              const existing = mapPatients.find(mp => mp.id === lp.id || (lp.idSujeto && mp.idSujeto === lp.idSujeto) || (lp.name && mp.name.toLowerCase() === lp.name.toLowerCase()));
+              const cohortTemplate = defaultCohort.find(dc => dc.id === lp.id);
+              const enrichedLp = cohortTemplate
+                ? {
+                    ...cohortTemplate,
+                    ...lp,
+                    fechaNacimiento: lp.fechaNacimiento || cohortTemplate.fechaNacimiento,
+                    curso: lp.curso || cohortTemplate.curso,
+                    cursoNombre: lp.cursoNombre || cohortTemplate.cursoNombre,
+                    cursoNivel: lp.cursoNivel || cohortTemplate.cursoNivel,
+                    cursoLetra: lp.cursoLetra || cohortTemplate.cursoLetra,
+                    tipoNee: lp.tipoNee || cohortTemplate.tipoNee,
+                    diagnosticoNee: (lp.diagnosticoNee && lp.diagnosticoNee !== 'TEA Grado 1') ? lp.diagnosticoNee : cohortTemplate.diagnosticoNee,
+                    sessions: (lp.sessions && lp.sessions.length >= cohortTemplate.sessions.length && lp.sessions.some(s => s.stats?.tiempo_promedio_por_mano))
+                      ? lp.sessions
+                      : cohortTemplate.sessions
+                  }
+                : lp;
+
+              const existing = mapPatients.find(mp => mp.id === enrichedLp.id || (enrichedLp.idSujeto && mp.idSujeto === enrichedLp.idSujeto) || (enrichedLp.name && mp.name.toLowerCase() === enrichedLp.name.toLowerCase()));
               if (existing) {
                 // Fusionar sesiones locales no duplicadas
-                existing.sessions = deduplicateSessions([...(lp.sessions || []), ...(existing.sessions || [])]);
-                if (!existing.diagnosticoNee && lp.diagnosticoNee) existing.diagnosticoNee = lp.diagnosticoNee;
+                existing.sessions = deduplicateSessions([...(enrichedLp.sessions || []), ...(existing.sessions || [])]);
+                if (!existing.diagnosticoNee && enrichedLp.diagnosticoNee) existing.diagnosticoNee = enrichedLp.diagnosticoNee;
               } else {
-                mapPatients.push(lp);
+                mapPatients.push(enrichedLp);
               }
             });
           } catch (e) {}
@@ -332,88 +517,7 @@ export function usePatientsDB() {
 
       // Si aún no hay pacientes registrados en el colegio, cargar cohorte institucional base
       if (mapPatients.length === 0) {
-        mapPatients = [
-          {
-            id: 'student-01',
-            name: 'Mateo Silva Gómez',
-            idSujeto: 'SUJ-2026-01',
-            diagnosticoNee: 'TDAH (Déficit Atencional)',
-            colegioId: profile?.colegio_id || 'colegio-demo',
-            createdAt: '2026-08-20T10:00:00.000Z',
-            sessions: [
-              {
-                sessionId: 'sess-01',
-                testType: 'reaction',
-                attemptNumber: 1,
-                clinicalLabel: 'Evaluación Inicial',
-                date: '2026-08-22T11:30:00.000Z',
-                stats: { averageReactionTime: 420, totalErrors: 2, totalOmissions: 1, score: 92 }
-              },
-              {
-                sessionId: 'sess-02',
-                testType: 'memory',
-                attemptNumber: 1,
-                clinicalLabel: 'Corsi Span Base',
-                date: '2026-08-23T14:15:00.000Z',
-                stats: { maxLevelReached: 4, averageLatencyMs: 1450, totalErrors: 1 }
-              }
-            ]
-          },
-          {
-            id: 'student-02',
-            name: 'Valentina Rojas Castro',
-            idSujeto: 'SUJ-2026-02',
-            diagnosticoNee: 'TEA Grado 1',
-            colegioId: profile?.colegio_id || 'colegio-demo',
-            createdAt: '2026-08-21T09:30:00.000Z',
-            sessions: [
-              {
-                sessionId: 'sess-03',
-                testType: 'reaction',
-                attemptNumber: 1,
-                clinicalLabel: 'Evaluación Bimanual',
-                date: '2026-08-24T10:00:00.000Z',
-                stats: { averageReactionTime: 395, totalErrors: 0, totalOmissions: 0, score: 98 }
-              }
-            ]
-          },
-          {
-            id: 'student-03',
-            name: 'Lucas Morales Pavez',
-            idSujeto: 'SUJ-2026-03',
-            diagnosticoNee: 'DEA (Dificultad de Aprendizaje)',
-            colegioId: profile?.colegio_id || 'colegio-demo',
-            createdAt: '2026-08-22T12:00:00.000Z',
-            sessions: [
-              {
-                sessionId: 'sess-04',
-                testType: 'reaction',
-                attemptNumber: 1,
-                clinicalLabel: 'Control Inhibitorio',
-                date: '2026-08-25T15:20:00.000Z',
-                stats: { averageReactionTime: 480, totalErrors: 3, totalOmissions: 2, score: 85 }
-              }
-            ]
-          },
-          {
-            id: 'student-04',
-            name: 'Sofía Araneda Vera',
-            idSujeto: 'SUJ-2026-04',
-            diagnosticoNee: 'FIL (Funcionamiento Limítrofe)',
-            colegioId: profile?.colegio_id || 'colegio-demo',
-            createdAt: '2026-08-23T11:00:00.000Z',
-            sessions: [
-              {
-                sessionId: 'sess-05',
-                testType: 'memory',
-                attemptNumber: 1,
-                clinicalLabel: 'Memoria Visoespacial',
-                date: '2026-08-25T16:00:00.000Z',
-                stats: { maxLevelReached: 3, averageLatencyMs: 1620, totalErrors: 2 }
-              }
-            ]
-          }
-        ];
+        mapPatients = defaultCohort;
         if (typeof window !== 'undefined') {
           localStorage.setItem('cognimirror_offline_patients', JSON.stringify(mapPatients));
         }
