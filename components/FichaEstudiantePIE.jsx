@@ -6,6 +6,7 @@ import { usePatientsDB } from '../hooks/usePatientsDB';
 import StudentEvolutionDashboard from './StudentEvolutionDashboard';
 import ReactionDashboard from './ReactionDashboard';
 import MemoryDashboard from './MemoryDashboard';
+import RemoteEvalGenerator from './RemoteEvalGenerator';
 import {
   ArrowLeft, Activity, Brain, Calendar, Clock, ChevronRight,
   TrendingUp, Save, ClipboardList, Plus, Trash2, Wifi, Sparkles,
@@ -26,6 +27,7 @@ export default function FichaEstudiantePIE({
   const [searchTerm, setSearchTerm] = useState('');
   const [filterLabel, setFilterLabel] = useState('All');
   const [selectedSessionRecord, setSelectedSessionRecord] = useState(null);
+  const [isRemoteEvalOpen, setIsRemoteEvalOpen] = useState(false);
 
   // Formulario Ficha Escolar
   const [fechaNacimiento, setFechaNacimiento] = useState(student?.fechaNacimiento || '');
@@ -908,6 +910,11 @@ export default function FichaEstudiantePIE({
       )}
 
 
+
+      {/* Modal: Generador de Evaluación Remota */}
+      {isRemoteEvalOpen && (
+        <RemoteEvalGenerator onClose={() => setIsRemoteEvalOpen(false)} />
+      )}
 
       {/* Modal: Eliminación Total por Derechos ARCO (Ley 21.719) */}
       {showArcoModal && (

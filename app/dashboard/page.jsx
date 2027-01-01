@@ -18,6 +18,7 @@ import ModuloReportes from '../../components/ModuloReportes';
 import ModalOrdenarCubo from '../../components/ModalOrdenarCubo';
 import CheckinDiarioPIE from '../../components/CheckinDiarioPIE';
 import BottomNavOneThumb from '../../components/BottomNavOneThumb';
+import RemoteEvalGenerator from '../../components/RemoteEvalGenerator';
 import PixelThemeTransition from '../../components/PixelThemeTransition';
 import HoverBorderDraw from '../../components/animations/HoverBorderDraw';
 import HorarioKanbanOrganizacional from '../../components/HorarioKanbanOrganizacional';
@@ -128,6 +129,7 @@ function ClassicDashboard() {
   const [isOfflineNetwork, setIsOfflineNetwork] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isOrdenarCuboOpen, setIsOrdenarCuboOpen] = useState(false);
+  const [isRemoteEvalOpen, setIsRemoteEvalOpen] = useState(false);
 
   useEffect(() => {
     if (studentParam || tabParam === 'alumnos' || tabParam === 'estudiantes') {
@@ -3839,7 +3841,10 @@ function ClassicDashboard() {
         isDark={isDark}
       />
 
-
+      {/* MODAL GENERADOR DE EVALUACIÓN REMOTA */}
+      {isRemoteEvalOpen && (
+        <RemoteEvalGenerator onClose={() => setIsRemoteEvalOpen(false)} />
+      )}
 
       {/* BARRA DE ACCESO RÁPIDO INFERIOR ONE-THUMB (ESTILO SPOTIFY PARA MÓVIL/TABLET) */}
       <BottomNavOneThumb
